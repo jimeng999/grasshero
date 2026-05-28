@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>种草侠 🔥 - 小红书爆款文案生成器</title>
+    <title>种草侠 🔥 - 小红书爆款文案生成器 | AI一键生成种草笔记</title>
+    <meta name="description" content="输入产品信息，5秒生成小红书爆款种草文案。4种文案类型×4种风格=16套AI模板，免费使用。">
+    <meta name="keywords" content="小红书文案,种草文案,AI文案生成,爆款文案,小红书运营">
+    <meta property="og:title" content="种草侠 - 小红书爆款文案AI生成器">
+    <meta property="og:description" content="输入产品信息，5秒生成小红书爆款种草文案。16套AI模板，免费使用。">
+    <meta property="og:type" content="website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -792,6 +797,156 @@
             color: var(--text-muted);
             margin-top: 8px;
         }
+
+        /* 分享引导区 */
+        .share-cta {
+            display: none;
+            margin-top: 24px;
+            padding: 24px;
+            background: linear-gradient(135deg, rgba(255, 36, 66, 0.08), rgba(255, 107, 129, 0.08));
+            border: 1px solid rgba(255, 36, 66, 0.2);
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .share-cta-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--red-end);
+        }
+
+        .share-cta-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .share-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, var(--red-start), var(--red-end));
+            border: none;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(255, 36, 66, 0.3);
+            text-decoration: none;
+        }
+
+        .share-cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 36, 66, 0.4);
+        }
+
+        .share-cta-tip {
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* 反馈区 */
+        .feedback-section {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: var(--bg-input);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .feedback-question {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .feedback-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .feedback-btn {
+            padding: 10px 24px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .feedback-btn:hover {
+            border-color: var(--border-hover);
+            transform: scale(1.05);
+        }
+
+        .feedback-btn.active-good {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.1);
+        }
+
+        .feedback-btn.active-bad {
+            border-color: var(--red-start);
+            background: rgba(255, 36, 66, 0.1);
+        }
+
+        .feedback-email {
+            display: none;
+            margin-top: 12px;
+        }
+
+        .feedback-email-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .feedback-email input {
+            flex: 1;
+            padding: 10px 14px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 13px;
+            outline: none;
+        }
+
+        .feedback-email input:focus {
+            border-color: var(--red-start);
+        }
+
+        .feedback-email button {
+            padding: 10px 16px;
+            background: linear-gradient(135deg, var(--red-start), var(--red-end));
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .feedback-thanks {
+            display: none;
+            text-align: center;
+            font-size: 14px;
+            color: #22c55e;
+            padding: 8px;
+        }
     </style>
 </head>
 <body>
@@ -944,6 +1099,39 @@
                         <span>✂️</span>
                         <span>复制标题</span>
                     </button>
+                </div>
+
+                <!-- 分享引导 -->
+                <div class="share-cta" id="share-cta">
+                    <div class="share-cta-title">📱 发到小红书试试效果？</div>
+                    <div class="share-cta-desc">复制文案后直接粘贴到小红书发布页，记得配上产品图片效果更佳！</div>
+                    <button class="share-cta-btn" id="share-copy-btn">
+                        <span>📋</span>
+                        <span>复制文案去发布</span>
+                    </button>
+                    <div class="share-cta-tip">✨ 在评论区@种草侠AI，让更多人发现好工具</div>
+                </div>
+
+                <!-- 反馈收集 -->
+                <div class="feedback-section" id="feedback-section">
+                    <div class="feedback-question">这条文案对你有帮助吗？</div>
+                    <div class="feedback-buttons">
+                        <button class="feedback-btn" id="feedback-good" data-value="good">
+                            <span>👍</span>
+                            <span>有用</span>
+                        </button>
+                        <button class="feedback-btn" id="feedback-bad" data-value="bad">
+                            <span>👎</span>
+                            <span>一般</span>
+                        </button>
+                    </div>
+                    <div class="feedback-email" id="feedback-email">
+                        <div class="feedback-email-row">
+                            <input type="email" id="feedback-email-input" placeholder="留下邮箱，Pro上线时通知你（可选）">
+                            <button id="feedback-email-submit">提交</button>
+                        </div>
+                    </div>
+                    <div class="feedback-thanks" id="feedback-thanks">✅ 感谢反馈！我们会持续优化</div>
                 </div>
 
                 <!-- 空状态 -->
@@ -1121,6 +1309,14 @@
                 document.getElementById('pro-modal').classList.remove('show');
             });
             document.getElementById('confirm-upgrade').addEventListener('click', handleUpgrade);
+
+            // 分享复制按钮
+            document.getElementById('share-copy-btn').addEventListener('click', copyContent);
+
+            // 反馈按钮
+            document.getElementById('feedback-good').addEventListener('click', () => handleFeedback('good'));
+            document.getElementById('feedback-bad').addEventListener('click', () => handleFeedback('bad'));
+            document.getElementById('feedback-email-submit').addEventListener('click', submitFeedbackEmail);
         }
 
         // 生成文案
@@ -1250,6 +1446,16 @@
 
             // 操作按钮
             document.getElementById('action-buttons').style.display = 'flex';
+
+            // 分享引导
+            document.getElementById('share-cta').style.display = 'block';
+
+            // 反馈区
+            document.getElementById('feedback-section').style.display = 'block';
+            document.getElementById('feedback-email').style.display = 'none';
+            document.getElementById('feedback-thanks').style.display = 'none';
+            document.getElementById('feedback-good').classList.remove('active-good');
+            document.getElementById('feedback-bad').classList.remove('active-bad');
         }
 
         // 复制内容
@@ -1258,7 +1464,8 @@
             
             const content = state.selectedTitle + '\n\n' + (state.generatedContent.content_with_emoji || state.generatedContent.content);
             const tags = state.generatedContent.tags.map(t => '#' + t).join(' ');
-            const fullContent = content + '\n\n' + tags;
+            const watermark = '\n\n—\n✨ 由种草侠AI生成 | 免费使用：grasshero.ai';
+            const fullContent = content + '\n\n' + tags + watermark;
 
             navigator.clipboard.writeText(fullContent).then(() => {
                 const btn = document.getElementById('copy-btn');
@@ -1315,6 +1522,63 @@
             } catch (e) {
                 showToast('升级失败，请稍后重试', 'error');
             }
+        }
+
+        // 反馈处理
+        function handleFeedback(type) {
+            const goodBtn = document.getElementById('feedback-good');
+            const badBtn = document.getElementById('feedback-bad');
+            
+            goodBtn.classList.remove('active-good');
+            badBtn.classList.remove('active-bad');
+
+            if (type === 'good') {
+                goodBtn.classList.add('active-good');
+            } else {
+                badBtn.classList.add('active-bad');
+            }
+
+            // 保存反馈到本地
+            const feedback = JSON.parse(localStorage.getItem('grasshero_feedbacks') || '[]');
+            feedback.push({
+                type: type,
+                product: state.productName,
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('grasshero_feedbacks', JSON.stringify(feedback));
+
+            // 显示邮箱输入
+            document.getElementById('feedback-email').style.display = 'block';
+
+            if (type === 'good') {
+                showToast('感谢认可！留下邮箱第一时间获取Pro优惠');
+            } else {
+                showToast('感谢反馈，我们会持续优化');
+            }
+        }
+
+        // 提交反馈邮箱
+        function submitFeedbackEmail() {
+            const email = document.getElementById('feedback-email-input').value.trim();
+            if (!email) {
+                document.getElementById('feedback-thanks').style.display = 'block';
+                document.getElementById('feedback-thanks').textContent = '✅ 感谢反馈！我们会持续优化';
+                document.getElementById('feedback-email').style.display = 'none';
+                return;
+            }
+
+            // 保存邮箱
+            const leads = JSON.parse(localStorage.getItem('grasshero_leads') || '[]');
+            leads.push({
+                email: email,
+                product: state.productName,
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('grasshero_leads', JSON.stringify(leads));
+
+            document.getElementById('feedback-email').style.display = 'none';
+            document.getElementById('feedback-thanks').style.display = 'block';
+            document.getElementById('feedback-thanks').textContent = '✅ 已记录！Pro上线时第一时间通知你';
         }
 
         // 显示 Toast
